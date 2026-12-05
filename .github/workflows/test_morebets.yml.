@@ -1,0 +1,10 @@
+name: test-morebets
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tek istek
+        run: |
+          curl -s -o out.txt -w "HTTP %{http_code} boyut %{size_download}\n" -H "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36" -H "Referer: https://arsiv.mackolik.com/Canli-Sonuclar" "https://arsiv.mackolik.com/AjaxHandlers/IddaaHandler.aspx?command=morebets&mac=4508461&type=1"
+          head -c 200 out.txt
