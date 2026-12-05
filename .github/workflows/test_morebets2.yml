@@ -1,0 +1,21 @@
+name: test-morebets-2
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Program ve morebets
+        run: |
+          python - <<'EOF'
+          import mackolik_ortak as m
+          m._oturumu_hazirla()
+          r = m.scraper.get("https://arsiv.mackolik.com/AjaxHandlers/IddaaHandler.aspx", params={"command": "morebets", "mac": 4508461, "type": 1}, headers={"Referer": "https://arsiv.mackolik.com/Genis-Iddaa-Programi", "X-Requested-With": "XMLHttpRequest"}, timeout=20)
+          print("morebets:", r.status_code, len(r.text), r.text[:120].replace("\n", " "))
+          p = m.gunun_programini_cek("05.12.2026")
+          print("program:", len(p), "mac")
+          EOF
